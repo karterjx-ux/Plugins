@@ -25,13 +25,13 @@ void CompressorProcessor::prepareToPlay(double sr, int) {
 void CompressorProcessor::processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) {
     juce::ScopedNoDenormals noDenormals;
     const int n = b.getNumSamples(), channels = juce::jmin(b.getNumChannels(), 2);
-    const float threshold = *apvts.getRawParameterValue("threshold");
-    const float ratio = juce::jlimit(1.0f, 20.0f, *apvts.getRawParameterValue("ratio"));
-    const float attack = *apvts.getRawParameterValue("attack") * 0.001f;
-    const float release = *apvts.getRawParameterValue("release") * 0.001f;
-    const float makeupDb = *apvts.getRawParameterValue("makeup");
+    const float threshold = apvts.getRawParameterValue("threshold")->load();
+    const float ratio = juce::jlimit(1.0f, 20.0f, apvts.getRawParameterValue("ratio")->load());
+    const float attack = apvts.getRawParameterValue("attack")->load() * 0.001f;
+    const float release = apvts.getRawParameterValue("release")->load() * 0.001f;
+    const float makeupDb = apvts.getRawParameterValue("makeup")->load();
     makeup.setTargetValue(juce::Decibels::decibelsToGain(makeupDb));
-    mix.setTargetValue(*apvts.getRawParameterValue("mix") * 0.01f);
+    mix.setTargetValue(apvts.getRawParameterValue("mix")->load() * 0.01f);
     const float attackCoef = std::exp(-1.0f / (attack * (float) sampleRate));
     const float releaseCoef = std::exp(-1.0f / (release * (float) sampleRate));
     for (int i = 0; i < n; ++i) {

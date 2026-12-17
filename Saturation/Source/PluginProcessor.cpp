@@ -13,8 +13,8 @@ SaturationProcessor::SaturationProcessor()
       apvts(*this, nullptr, "STATE", createLayout()) {}
 void SaturationProcessor::prepareToPlay(double, int) {}
 void SaturationProcessor::processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) {
-    const float drive = juce::Decibels::decibelsToGain(*apvts.getRawParameterValue("drive"));
-    const float mix = *apvts.getRawParameterValue("mix") * 0.01f;
+    const float drive = juce::Decibels::decibelsToGain(apvts.getRawParameterValue("drive")->load());
+    const float mix = apvts.getRawParameterValue("mix")->load() * 0.01f;
     for (int i = 0; i < b.getNumSamples(); ++i)
         for (int c = 0; c < juce::jmin(b.getNumChannels(), 2); ++c) {
             const float dry = b.getSample(c, i);

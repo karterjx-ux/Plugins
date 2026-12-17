@@ -16,9 +16,9 @@ void DelayProcessor::prepareToPlay(double sr, int) {
     delayL.reset(); delayR.reset();
 }
 void DelayProcessor::processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) {
-    const float timeMs = *apvts.getRawParameterValue("time");
-    const float feedback = *apvts.getRawParameterValue("feedback") * 0.01f;
-    const float mix = *apvts.getRawParameterValue("mix") * 0.01f;
+    const float timeMs = apvts.getRawParameterValue("time")->load();
+    const float feedback = apvts.getRawParameterValue("feedback")->load() * 0.01f;
+    const float mix = apvts.getRawParameterValue("mix")->load() * 0.01f;
     delayL.setDelay(timeMs * 0.001f * (float) getSampleRate());
     delayR.setDelay(timeMs * 0.001f * (float) getSampleRate());
     for (int i = 0; i < b.getNumSamples(); ++i) {

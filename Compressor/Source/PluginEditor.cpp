@@ -12,7 +12,7 @@ void CompressorEditor::addControl(const juce::String& id,const juce::String& nam
     auto* l=labels.add(new juce::Label); l->setText(name,juce::dontSendNotification); l->setJustificationType(juce::Justification::centred);
     addAndMakeVisible(*s); addAndMakeVisible(*l);
 }
-void CompressorEditor::paint(juce::Graphics& g) { g.fillAll(0xff20242a); g.setColour(juce::Colours::white); g.setFont(21.0f); g.drawText("Jexy-FET-Compressor",12,8,400,24,juce::Justification::left); }
+void CompressorEditor::paint(juce::Graphics& g) { g.fillAll(juce::Colour(0xff20242a)); g.setColour(juce::Colours::white); g.setFont(21.0f); g.drawText("Jexy-FET-Compressor",12,8,400,24,juce::Justification::left); }
 void CompressorEditor::resized() {
     auto a=getLocalBounds().withTrimmedTop(40).reduced(10);
     int w=a.getWidth()/juce::jmax(1,sliders.size());

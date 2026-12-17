@@ -15,29 +15,21 @@ ReverbProcessor::ReverbProcessor()
 void ReverbProcessor::prepareToPlay(double sr, int bs) {
     juce::dsp::ProcessSpec spec{sr, (juce::uint32) juce::jmax(1, bs), 2};
     reverb.prepare(spec); mix.reset(sr, 0.02);
-    mix.setCurrentAndTargetValue(*apvts.getRawParameterValue("mix") * 0.01f);
+    mix.setCurrentAndTargetValue(apvts.getRawParameterValue("mix")->load() * 0.01f);
 }
 void ReverbProcessor::processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) {
     juce::dsp::Reverb::Parameters p;
-    p.roomSize = *apvts.getRawParameterValue("room");
-    p.damping = *apvts.getRawParameterValue("damping");
-    p.width = *apvts.getRawParameterValue("width");
-    p.wetLevel = 1.0f;
-    p.dryLevel = 0.0f;
+    const float wetMix = apvts.getRawParameterValue("mix")->load() * 0.01f;
+    p.roomSize = apvts.getRawParameterValue("room")->load();
+    p.damping = apvts.getRawParameterValue("damping")->load();
+    p.width = apvts.getRawParameterValue("width")->load();
+    p.wetLevel = wetMix;
+    p.dryLevel = 1.0f - wetMix;
     p.freezeMode = 0.0f;
     reverb.setParameters(p);
     juce::dsp::AudioBlock<float> block(b);
     juce::dsp::ProcessContextReplacing<float> context(block);
     reverb.process(context);
-    mix.setTargetValue(*apvts.getRawParameterValue("mix") * 0.01f);
-    for (int i = 0; i < b.getNumSamples(); ++i) {
-        const float m = mix.getNextValue();
-        for (int c = 0; c < juce::jmin(b.getNumChannels(), 2); ++c) {
-            // Reverb replaces wet and mix controls the blend.
-        }
-    }
-    // Store dry in-place is not retained after reverb processing.
-    // Reverb parameters' dry/wet levels implement the effect directly.
 }
 juce::AudioProcessorEditor* ReverbProcessor::createEditor() { return new ReverbEditor(*this); }
 void ReverbProcessor::getStateInformation(juce::MemoryBlock& d) { if (auto x = apvts.copyState().createXml()) copyXmlToBinary(*x, d); }

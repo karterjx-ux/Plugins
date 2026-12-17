@@ -18,19 +18,19 @@ void EQProcessor::prepareToPlay(double sr, int) {
     sampleRate = sr;
 }
 void EQProcessor::processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) {
-    const float lowFreq = *apvts.getRawParameterValue("lowFreq");
-    const float midFreq = *apvts.getRawParameterValue("midFreq");
-    const float highFreq = *apvts.getRawParameterValue("highFreq");
+    const float lowFreq = apvts.getRawParameterValue("lowFreq")->load();
+    const float midFreq = apvts.getRawParameterValue("midFreq")->load();
+    const float highFreq = apvts.getRawParameterValue("highFreq")->load();
     for (int c = 0; c < juce::jmin(b.getNumChannels(), 2); ++c) {
         lowFilter[(size_t) c].coefficients =
             juce::dsp::IIR::Coefficients<float>::makeLowShelf(sampleRate, lowFreq, 0.707f,
-                juce::Decibels::decibelsToGain(*apvts.getRawParameterValue("lowGain")));
+                juce::Decibels::decibelsToGain(apvts.getRawParameterValue("lowGain")->load()));
         midFilter[(size_t) c].coefficients =
             juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, midFreq, 1.0f,
-                juce::Decibels::decibelsToGain(*apvts.getRawParameterValue("midGain")));
+                juce::Decibels::decibelsToGain(apvts.getRawParameterValue("midGain")->load()));
         highFilter[(size_t) c].coefficients =
             juce::dsp::IIR::Coefficients<float>::makeHighShelf(sampleRate, highFreq, 0.707f,
-                juce::Decibels::decibelsToGain(*apvts.getRawParameterValue("highGain")));
+                juce::Decibels::decibelsToGain(apvts.getRawParameterValue("highGain")->load()));
         for (int i = 0; i < b.getNumSamples(); ++i) {
             float s = b.getSample(c, i);
             s = lowFilter[(size_t) c].processSample(s);
@@ -38,8 +38,8 @@ void EQProcessor::processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) {
             b.setSample(c, i, highFilter[(size_t) c].processSample(s));
         }
     }
-    juce::AudioProcessorEditor* EQProcessor::createEditor() { return new EQEditor(*this); }
-    void EQProcessor::getStateInformation(juce::MemoryBlock& d) { if (auto x = apvts.copyState().createXml()) copyXmlToBinary(*x, d); }
-    void EQProcessor::setStateInformation(const void* d, int s) { if (auto x = getXmlFromBinary(d, s)) if (x->hasTagName(apvts.state.getType())) apvts.replaceState(juce::ValueTree::fromXml(*x)); }
-    juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new EQProcessor(); }
 }
+juce::AudioProcessorEditor* EQProcessor::createEditor() { return new EQEditor(*this); }
+void EQProcessor::getStateInformation(juce::MemoryBlock& d) { if (auto x = apvts.copyState().createXml()) copyXmlToBinary(*x, d); }
+void EQProcessor::setStateInformation(const void* d, int s) { if (auto x = getXmlFromBinary(d, s)) if (x->hasTagName(apvts.state.getType())) apvts.replaceState(juce::ValueTree::fromXml(*x)); }
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new EQProcessor(); }
