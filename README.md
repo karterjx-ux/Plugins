@@ -1,12 +1,9 @@
 # Plugin Suite
 
-## Easiest way to get the plugin (no compiler needed)
-1. Create a free GitHub account and a new repository.
-2. Upload everything in this folder (including the hidden `.github` folder).
-3. Open the repo's **Actions** tab, wait for "Build plugins" to finish (about 10 min the first time).
-4. Open the finished run, download **Plugins-Windows-VST3**, unzip it.
-5. Copy the `.vst3` folder into `C:\Program Files\Common Files\VST3`.
-6. In FL Studio: Options > Manage plugins > Find plugins (Verify plugins), then add it from the plugin database.
+## Install on Windows
+1. Download the `Jexy-Plugins-Windows-Installer` artifact from a successful Actions build and extract it.
+2. Run `Jexy-Plugins-Setup.exe` and approve the Windows administrator prompt. It installs each VST3 to `C:\Program Files\Common Files\VST3`.
+3. In FL Studio, open **Options > Manage plugins > Find plugins**.
 
 ## Build it yourself
 Install CMake and Visual Studio (Windows) or Xcode (Mac), then:
