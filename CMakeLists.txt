@@ -9,5 +9,10 @@ FetchContent_Declare(JUCE
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
 
-# Each plugin lives in its own folder and is added here.
+# Each plugin lives in its own folder and is built as a separate VST3.
 add_subdirectory(BusGlue)
+add_subdirectory(Compressor)
+add_subdirectory(EQ)
+add_subdirectory(Reverb)
+add_subdirectory(Delay)
+add_subdirectory(Saturation)

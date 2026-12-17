@@ -17,4 +17,9 @@ Install CMake and Visual Studio (Windows) or Xcode (Mac), then:
 The VST3 ends up under `build/BusGlue/BusGlue_artefacts/Release/VST3/`.
 
 ## Plugins
-- BusGlue: VCA-style stereo bus compressor (2/4/10:1, 6 attack and 5 release settings incl. Auto, sidechain HPF, mix, soft saturation)
+- Jexy-VCA-BusGlue: stereo bus compression with ratio, attack, release, sidechain HPF, makeup, and mix
+- Jexy-FET-Compressor: fast, punchy stereo compression
+- Jexy-Parametric-EQ: low, mid, and high tone shaping
+- Jexy-Plate-Reverb: dense plate-style ambience with damping and width
+- Jexy-Stereo-Delay: independent stereo delay with feedback and mix
+- Jexy-Tape-Saturation: soft harmonic saturation with tone and mix

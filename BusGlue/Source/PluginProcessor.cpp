@@ -145,6 +145,7 @@ void BusGlueProcessor::processBlock (juce::AudioBuffer<float>& buf, juce::MidiBu
     gainReductionDb.store (maxGr);
 }
 
+const juce::String BusGlueProcessor::getName() const { return "Jexy-VCA-BusGlue"; }
 juce::AudioProcessorEditor* BusGlueProcessor::createEditor() { return new BusGlueEditor (*this); }
 
 void BusGlueProcessor::getStateInformation (juce::MemoryBlock& dest)
